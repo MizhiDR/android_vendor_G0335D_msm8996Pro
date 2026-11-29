@@ -577,3 +577,21 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/lib64/libfpservice.so:system/vendor/lib64/libfpservice.so \
     vendor/gree/g0335d/vendor/lib64/libfp_client.so:system/vendor/lib64/libfp_client.so \
     vendor/gree/g0335d/vendor/lib64/libfpnav.so:system/vendor/lib64/libfpnav.so
+
+# Goodix TA image (goodixfp.mdt plus seven goodixfp.bXX segments).
+# gxfingerprint.default.so resolves the TA by the name "goodixfp" under
+# /firmware/image and /system/etc/firmware; without it the sensor opens
+# but the session cannot be created:
+#   FingerGoodix: Loading goodixfp failed: ret=-1, errno=2
+#   FingerGoodix: Ta start failed. / OpenSession : -1!
+# The files live in vendor/firmware, which no other rule installs.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.mdt:system/etc/firmware/goodixfp.mdt \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.flist:system/etc/firmware/goodixfp.flist \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b00:system/etc/firmware/goodixfp.b00 \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b01:system/etc/firmware/goodixfp.b01 \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b02:system/etc/firmware/goodixfp.b02 \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b03:system/etc/firmware/goodixfp.b03 \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b04:system/etc/firmware/goodixfp.b04 \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b05:system/etc/firmware/goodixfp.b05 \
+    vendor/gree/g0335d/vendor/firmware/goodixfp.b06:system/etc/firmware/goodixfp.b06
