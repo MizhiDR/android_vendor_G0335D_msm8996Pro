@@ -56,7 +56,6 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/proprietary/lib/modules/lcd.ko:system/lib/modules/lcd.ko \
     vendor/gree/g0335d/proprietary/lib/modules/mmc_block_test.ko:system/lib/modules/mmc_block_test.ko \
     vendor/gree/g0335d/proprietary/lib/modules/mmc_test.ko:system/lib/modules/mmc_test.ko \
-    vendor/gree/g0335d/proprietary/lib/modules/qca_cld/qca_cld_wlan.ko:system/lib/modules/qca_cld/qca_cld_wlan.ko \
     vendor/gree/g0335d/proprietary/lib/modules/rdbg.ko:system/lib/modules/rdbg.ko \
     vendor/gree/g0335d/proprietary/lib/modules/spidev.ko:system/lib/modules/spidev.ko \
     vendor/gree/g0335d/proprietary/lib/modules/test-iosched.ko:system/lib/modules/test-iosched.ko \
@@ -492,7 +491,6 @@ PRODUCT_PACKAGES += \
     dpmserviceapp \
     qcrilmsgtunnel \
     colorservice \
-    ims \
     imssettings \
     qcrilhook
 endif
