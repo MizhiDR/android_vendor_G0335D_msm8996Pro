@@ -595,3 +595,14 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/firmware/goodixfp.b04:system/etc/firmware/goodixfp.b04 \
     vendor/gree/g0335d/vendor/firmware/goodixfp.b05:system/etc/firmware/goodixfp.b05 \
     vendor/gree/g0335d/vendor/firmware/goodixfp.b06:system/etc/firmware/goodixfp.b06
+
+# MediaCodec seccomp
+# The stock ROM carries a device specific extension policy for
+# media.codec. libminijail appends it to the AOSP base policy at
+# /system/etc/seccomp_policy/mediacodec.policy, so installing the file
+# is all that is needed; the base policy stays untouched.
+# Without it media.codec takes SIGSYS on pselect6/eventfd2 (arm64 has
+# no select(2)), MediaPlayer returns -38 and Settings dies while
+# building the volume slider.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/etc/seccomp_policy/mediacodec.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/mediacodec.policy
