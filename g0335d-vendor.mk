@@ -39,7 +39,7 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/proprietary/etc/firmware/tfa98xx.cnt:system/etc/firmware/tfa98xx.cnt \
     vendor/gree/g0335d/proprietary/etc/sensors/hals.conf:system/etc/sensors/hals.conf \
     vendor/gree/g0335d/proprietary/etc/sensors/sensor_def_qcomdev.conf:system/etc/sensors/sensor_def_qcomdev.conf \
-    vendor/gree/g0335d/proprietary/lib/hw/camera.msm8996.so:system/lib/hw/camera.msm8996.so \
+    vendor/gree/g0335d/vendor/lib/hw/camera.msm8996.so:system/lib/hw/camera.msm8996.so \
     vendor/gree/g0335d/proprietary/lib/libarcsoft_beautyshot.so:system/lib/libarcsoft_beautyshot.so \
     vendor/gree/g0335d/proprietary/lib/libarcsoft_night_shot.so:system/lib/libarcsoft_night_shot.so \
     vendor/gree/g0335d/proprietary/lib/libarcsoft_nighthawk.so:system/lib/libarcsoft_nighthawk.so \
@@ -310,8 +310,8 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/proprietary/vendor/lib/libdpmtcm.so:system/vendor/lib/libdpmtcm.so \
     vendor/gree/g0335d/proprietary/vendor/lib/libdsi_netctrl.so:system/vendor/lib/libdsi_netctrl.so \
     vendor/gree/g0335d/proprietary/vendor/lib/libdsutils.so:system/vendor/lib/libdsutils.so \
-    vendor/gree/g0335d/proprietary/vendor/lib/libfastcvadsp_stub.so:system/vendor/lib/libfastcvadsp_stub.so \
-    vendor/gree/g0335d/proprietary/vendor/lib/libfastcvopt.so:system/vendor/lib/libfastcvopt.so \
+    vendor/gree/g0335d/vendor/lib/libfastcvadsp_stub.so:system/vendor/lib/libfastcvadsp_stub.so \
+    vendor/gree/g0335d/vendor/lib/libfastcvopt.so:system/vendor/lib/libfastcvopt.so \
     vendor/gree/g0335d/proprietary/vendor/lib/libidl.so:system/vendor/lib/libidl.so \
     vendor/gree/g0335d/proprietary/vendor/lib/libmm-color-convertor.so:system/vendor/lib/libmm-color-convertor.so \
     vendor/gree/g0335d/proprietary/vendor/lib/libmmosal.so:system/vendor/lib/libmmosal.so \
@@ -593,6 +593,193 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/lib/libC2D2.so:system/vendor/lib/libC2D2.so \
     vendor/gree/g0335d/vendor/lib/libgsl.so:system/vendor/lib/libgsl.so \
     vendor/gree/g0335d/vendor/lib/libOpenCL.so:system/vendor/lib/libOpenCL.so
+
+# Camera: module + chromatix set for the sensors actually fitted
+# (imx362 rear / imx268 wide / s5k4e8 front). The proprietary/ copy of the
+# camera set is the generic Qualcomm one and carries none of them, so a built
+# image came up with zero cameras. Source from vendor/, which mirrors the
+# working /system/vendor/lib.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_common.so:system/vendor/lib/libchromatix_imx268_common.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_hfr_120.so:system/vendor/lib/libchromatix_imx268_cpp_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_hfr_60.so:system/vendor/lib/libchromatix_imx268_cpp_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_hfr_90.so:system/vendor/lib/libchromatix_imx268_cpp_hfr_90.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_liveshot.so:system/vendor/lib/libchromatix_imx268_cpp_liveshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_preview.so:system/vendor/lib/libchromatix_imx268_cpp_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_preview_littlevideo.so:system/vendor/lib/libchromatix_imx268_cpp_preview_littlevideo.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_preview_portrait.so:system/vendor/lib/libchromatix_imx268_cpp_preview_portrait.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_snapshot.so:system/vendor/lib/libchromatix_imx268_cpp_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_snapshot_littlevideo.so:system/vendor/lib/libchromatix_imx268_cpp_snapshot_littlevideo.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_snapshot_portrait.so:system/vendor/lib/libchromatix_imx268_cpp_snapshot_portrait.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_cpp_video.so:system/vendor/lib/libchromatix_imx268_cpp_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_default_preview_3a.so:system/vendor/lib/libchromatix_imx268_default_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_default_preview_3a_littlevideo.so:system/vendor/lib/libchromatix_imx268_default_preview_3a_littlevideo.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_default_preview_3a_portrait.so:system/vendor/lib/libchromatix_imx268_default_preview_3a_portrait.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_default_video.so:system/vendor/lib/libchromatix_imx268_default_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_default_video_3a.so:system/vendor/lib/libchromatix_imx268_default_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_120.so:system/vendor/lib/libchromatix_imx268_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_120_3a.so:system/vendor/lib/libchromatix_imx268_hfr_120_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_120_bu64245.so:system/vendor/lib/libchromatix_imx268_hfr_120_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_120_isp.so:system/vendor/lib/libchromatix_imx268_hfr_120_isp.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_60.so:system/vendor/lib/libchromatix_imx268_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_60_3a.so:system/vendor/lib/libchromatix_imx268_hfr_60_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_60_bu64245.so:system/vendor/lib/libchromatix_imx268_hfr_60_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_60_isp.so:system/vendor/lib/libchromatix_imx268_hfr_60_isp.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_90.so:system/vendor/lib/libchromatix_imx268_hfr_90.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_90_3a.so:system/vendor/lib/libchromatix_imx268_hfr_90_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_90_bu64245.so:system/vendor/lib/libchromatix_imx268_hfr_90_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_hfr_90_isp.so:system/vendor/lib/libchromatix_imx268_hfr_90_isp.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_postproc.so:system/vendor/lib/libchromatix_imx268_postproc.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_preview.so:system/vendor/lib/libchromatix_imx268_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_preview_isp.so:system/vendor/lib/libchromatix_imx268_preview_isp.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_snapshot.so:system/vendor/lib/libchromatix_imx268_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_snapshot_isp.so:system/vendor/lib/libchromatix_imx268_snapshot_isp.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_snapshot_isp_littlevideo.so:system/vendor/lib/libchromatix_imx268_snapshot_isp_littlevideo.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_snapshot_isp_portrait.so:system/vendor/lib/libchromatix_imx268_snapshot_isp_portrait.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_common.so:system/vendor/lib/libchromatix_imx268_sunny_common.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_hfr_120.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_hfr_60.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_hfr_90.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_hfr_90.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_liveshot.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_liveshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_preview.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_snapshot.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_cpp_video.so:system/vendor/lib/libchromatix_imx268_sunny_cpp_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_default_video.so:system/vendor/lib/libchromatix_imx268_sunny_default_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_hfr_120.so:system/vendor/lib/libchromatix_imx268_sunny_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_hfr_120_bu64245.so:system/vendor/lib/libchromatix_imx268_sunny_hfr_120_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_hfr_60.so:system/vendor/lib/libchromatix_imx268_sunny_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_hfr_60_bu64245.so:system/vendor/lib/libchromatix_imx268_sunny_hfr_60_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_hfr_90.so:system/vendor/lib/libchromatix_imx268_sunny_hfr_90.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_hfr_90_bu64245.so:system/vendor/lib/libchromatix_imx268_sunny_hfr_90_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_postproc.so:system/vendor/lib/libchromatix_imx268_sunny_postproc.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_preview.so:system/vendor/lib/libchromatix_imx268_sunny_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_snapshot.so:system/vendor/lib/libchromatix_imx268_sunny_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_zsl_preview_bu64245.so:system/vendor/lib/libchromatix_imx268_sunny_zsl_preview_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_sunny_zsl_video_bu64245.so:system/vendor/lib/libchromatix_imx268_sunny_zsl_video_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_preview_3a.so:system/vendor/lib/libchromatix_imx268_zsl_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_preview_3a_littlevideo.so:system/vendor/lib/libchromatix_imx268_zsl_preview_3a_littlevideo.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_preview_3a_portrait.so:system/vendor/lib/libchromatix_imx268_zsl_preview_3a_portrait.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_preview_bu64245.so:system/vendor/lib/libchromatix_imx268_zsl_preview_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_video_3a.so:system/vendor/lib/libchromatix_imx268_zsl_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_video_3a_littlevideo.so:system/vendor/lib/libchromatix_imx268_zsl_video_3a_littlevideo.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_video_3a_portrait.so:system/vendor/lib/libchromatix_imx268_zsl_video_3a_portrait.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx268_zsl_video_bu64245.so:system/vendor/lib/libchromatix_imx268_zsl_video_bu64245.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_1080p_preview_3a.so:system/vendor/lib/libchromatix_imx362_1080p_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_1080p_video_3a.so:system/vendor/lib/libchromatix_imx362_1080p_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_4k_preview_3a.so:system/vendor/lib/libchromatix_imx362_4k_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_4k_video_3a.so:system/vendor/lib/libchromatix_imx362_4k_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_common.so:system/vendor/lib/libchromatix_imx362_common.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_hfr_120.so:system/vendor/lib/libchromatix_imx362_cpp_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_hfr_240.so:system/vendor/lib/libchromatix_imx362_cpp_hfr_240.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_hfr_60.so:system/vendor/lib/libchromatix_imx362_cpp_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_liveshot.so:system/vendor/lib/libchromatix_imx362_cpp_liveshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_preview.so:system/vendor/lib/libchromatix_imx362_cpp_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_snapshot.so:system/vendor/lib/libchromatix_imx362_cpp_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_snapshot_flash.so:system/vendor/lib/libchromatix_imx362_cpp_snapshot_flash.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_snapshot_hdr.so:system/vendor/lib/libchromatix_imx362_cpp_snapshot_hdr.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_video.so:system/vendor/lib/libchromatix_imx362_cpp_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_video_1080p.so:system/vendor/lib/libchromatix_imx362_cpp_video_1080p.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_video_4k.so:system/vendor/lib/libchromatix_imx362_cpp_video_4k.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_cpp_video_hdr.so:system/vendor/lib/libchromatix_imx362_cpp_video_hdr.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_default_preview_3a.so:system/vendor/lib/libchromatix_imx362_default_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_default_video.so:system/vendor/lib/libchromatix_imx362_default_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_default_video_3a.so:system/vendor/lib/libchromatix_imx362_default_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_fullsize_preview_3a.so:system/vendor/lib/libchromatix_imx362_fullsize_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_fullsize_video_3a.so:system/vendor/lib/libchromatix_imx362_fullsize_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hdr_snapshot_3a.so:system/vendor/lib/libchromatix_imx362_hdr_snapshot_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hdr_video_3a.so:system/vendor/lib/libchromatix_imx362_hdr_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hfr_120.so:system/vendor/lib/libchromatix_imx362_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hfr_120_3a.so:system/vendor/lib/libchromatix_imx362_hfr_120_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hfr_240.so:system/vendor/lib/libchromatix_imx362_hfr_240.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hfr_240_3a.so:system/vendor/lib/libchromatix_imx362_hfr_240_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hfr_60.so:system/vendor/lib/libchromatix_imx362_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_hfr_60_3a.so:system/vendor/lib/libchromatix_imx362_hfr_60_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_postproc.so:system/vendor/lib/libchromatix_imx362_postproc.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_preview.so:system/vendor/lib/libchromatix_imx362_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_snapshot.so:system/vendor/lib/libchromatix_imx362_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_snapshot_hdr.so:system/vendor/lib/libchromatix_imx362_snapshot_hdr.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_video_4k.so:system/vendor/lib/libchromatix_imx362_video_4k.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_imx362_video_hdr.so:system/vendor/lib/libchromatix_imx362_video_hdr.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_common.so:system/vendor/lib/libchromatix_s5k4e8_common.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_hfr_120.so:system/vendor/lib/libchromatix_s5k4e8_cpp_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_hfr_60.so:system/vendor/lib/libchromatix_s5k4e8_cpp_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_hfr_90.so:system/vendor/lib/libchromatix_s5k4e8_cpp_hfr_90.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_liveshot.so:system/vendor/lib/libchromatix_s5k4e8_cpp_liveshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_preview.so:system/vendor/lib/libchromatix_s5k4e8_cpp_preview.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_snapshot.so:system/vendor/lib/libchromatix_s5k4e8_cpp_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_cpp_video.so:system/vendor/lib/libchromatix_s5k4e8_cpp_video.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_default_preview_3a.so:system/vendor/lib/libchromatix_s5k4e8_default_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_default_video_3a.so:system/vendor/lib/libchromatix_s5k4e8_default_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_hfr_120.so:system/vendor/lib/libchromatix_s5k4e8_hfr_120.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_hfr_120_3a.so:system/vendor/lib/libchromatix_s5k4e8_hfr_120_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_hfr_60.so:system/vendor/lib/libchromatix_s5k4e8_hfr_60.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_hfr_60_3a.so:system/vendor/lib/libchromatix_s5k4e8_hfr_60_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_hfr_90.so:system/vendor/lib/libchromatix_s5k4e8_hfr_90.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_hfr_90_3a.so:system/vendor/lib/libchromatix_s5k4e8_hfr_90_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_postproc.so:system/vendor/lib/libchromatix_s5k4e8_postproc.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_snapshot.so:system/vendor/lib/libchromatix_s5k4e8_snapshot.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_zsl_preview_3a.so:system/vendor/lib/libchromatix_s5k4e8_zsl_preview_3a.so \
+    vendor/gree/g0335d/vendor/lib/libchromatix_s5k4e8_zsl_video_3a.so:system/vendor/lib/libchromatix_s5k4e8_zsl_video_3a.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_fudan_fm24c64d_imx362_eeprom.so:system/vendor/lib/libmmcamera_fudan_fm24c64d_imx362_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_fudan_fm24c64d_s5k4e8_eeprom.so:system/vendor/lib/libmmcamera_fudan_fm24c64d_s5k4e8_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_imx268.so:system/vendor/lib/libmmcamera_imx268.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_imx268_primax_eeprom.so:system/vendor/lib/libmmcamera_imx268_primax_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_imx268_sunny_eeprom.so:system/vendor/lib/libmmcamera_imx268_sunny_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_imx362.so:system/vendor/lib/libmmcamera_imx362.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_onsemi_cat24c32_imx362_eeprom.so:system/vendor/lib/libmmcamera_onsemi_cat24c32_imx362_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_s5k4e8.so:system/vendor/lib/libmmcamera_s5k4e8.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_sunny_gt24c64a_imx362_eeprom.so:system/vendor/lib/libmmcamera_sunny_gt24c64a_imx362_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_truly_cmd016_imx268_eeprom.so:system/vendor/lib/libmmcamera_truly_cmd016_imx268_eeprom.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_facedetection_lib.so:system/vendor/lib/libmmcamera_facedetection_lib.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_faceproc2.so:system/vendor/lib/libmmcamera_faceproc2.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_chromaflash_lib.so:system/vendor/lib/libmmcamera_chromaflash_lib.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_optizoom_lib.so:system/vendor/lib/libmmcamera_optizoom_lib.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_stillmore_lib.so:system/vendor/lib/libmmcamera_stillmore_lib.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_sw2d_lib.so:system/vendor/lib/libmmcamera_sw2d_lib.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_trueportrait_lib.so:system/vendor/lib/libmmcamera_trueportrait_lib.so \
+    vendor/gree/g0335d/vendor/lib/libmmcamera_ubifocus_lib.so:system/vendor/lib/libmmcamera_ubifocus_lib.so
+
+# Camera: AF / OIS modules. mm-camera resolves these by name at runtime
+# (libactuator_<name>.so), so they never show up as DT_NEEDED.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib/libactuator_ad5816g.so:system/vendor/lib/libactuator_ad5816g.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_ad5823.so:system/vendor/lib/libactuator_ad5823.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_ak7345.so:system/vendor/lib/libactuator_ak7345.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_ak7371.so:system/vendor/lib/libactuator_ak7371.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_ak7371_a7_liteon.so:system/vendor/lib/libactuator_ak7371_a7_liteon.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_ak7371_a7_semco.so:system/vendor/lib/libactuator_ak7371_a7_semco.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_bu63165.so:system/vendor/lib/libactuator_bu63165.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_bu64244gwz.so:system/vendor/lib/libactuator_bu64244gwz.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_bu64297.so:system/vendor/lib/libactuator_bu64297.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_dw9714.so:system/vendor/lib/libactuator_dw9714.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_dw9716.so:system/vendor/lib/libactuator_dw9716.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_dw9761b.so:system/vendor/lib/libactuator_dw9761b.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_dw9763.so:system/vendor/lib/libactuator_dw9763.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_lc898122.so:system/vendor/lib/libactuator_lc898122.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_lc898123a.so:system/vendor/lib/libactuator_lc898123a.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_lc898212xd.so:system/vendor/lib/libactuator_lc898212xd.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_lc898212xd_qc2002.so:system/vendor/lib/libactuator_lc898212xd_qc2002.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_lc898217xc.so:system/vendor/lib/libactuator_lc898217xc.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_pseudo.so:system/vendor/lib/libactuator_pseudo.so \
+    vendor/gree/g0335d/vendor/lib/libactuator_rohm_bu64243gwz.so:system/vendor/lib/libactuator_rohm_bu64243gwz.so \
+    vendor/gree/g0335d/vendor/lib/libois_bu63165.so:system/vendor/lib/libois_bu63165.so \
+    vendor/gree/g0335d/vendor/lib/libois_lc898123a.so:system/vendor/lib/libois_lc898123a.so
+
+# Camera: QTI HAL3 backend + arcsoft beautyshot helpers, present on the
+# reference build but missing from this one.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib/vendor.qti.hardware.camera.device@1.0_vendor.so:system/vendor/lib/vendor.qti.hardware.camera.device@1.0_vendor.so \
+    vendor/gree/g0335d/vendor/lib/libarcsoft_beautyshot_image_algorithm.so:system/vendor/lib/libarcsoft_beautyshot_image_algorithm.so \
+    vendor/gree/g0335d/vendor/lib/libarcsoft_beautyshot_video_algorithm.so:system/vendor/lib/libarcsoft_beautyshot_video_algorithm.so \
+    vendor/gree/g0335d/vendor/lib/libarcsoft_beauty_shot.so:system/vendor/lib/libarcsoft_beauty_shot.so
+
+# Camera: compatibility shims the 7.1 blobs were patched to link against
+# (DT_NEEDED of camera.msm8996.so / mm-qcamera-daemon).
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib/libshim_g0335d_camera.so:system/vendor/lib/libshim_g0335d_camera.so \
+    vendor/gree/g0335d/vendor/lib/libcamshim.so:system/vendor/lib/libcamshim.so \
+    vendor/gree/g0335d/vendor/lib/libcamshimsb.so:system/vendor/lib/libcamshimsb.so \
+    vendor/gree/g0335d/vendor/lib/libcamdaemon_shim.so:system/vendor/lib/libcamdaemon_shim.so
 
 # Bluetooth HAL (QTI): without it com.android.bluetooth aborts with
 # "Check failed: btHci != nullptr"
