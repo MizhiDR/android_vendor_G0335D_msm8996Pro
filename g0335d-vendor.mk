@@ -776,7 +776,6 @@ PRODUCT_COPY_FILES += \
 # Camera: compatibility shims the 7.1 blobs were patched to link against
 # (DT_NEEDED of camera.msm8996.so / mm-qcamera-daemon).
 PRODUCT_COPY_FILES += \
-    vendor/gree/g0335d/vendor/lib/libshim_g0335d_camera.so:system/vendor/lib/libshim_g0335d_camera.so \
     vendor/gree/g0335d/vendor/lib/libcamshim.so:system/vendor/lib/libcamshim.so \
     vendor/gree/g0335d/vendor/lib/libcamshimsb.so:system/vendor/lib/libcamshimsb.so \
     vendor/gree/g0335d/vendor/lib/libcamdaemon_shim.so:system/vendor/lib/libcamdaemon_shim.so
