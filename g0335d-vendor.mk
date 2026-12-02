@@ -830,3 +830,21 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/firmware/goodixfp.b04:system/etc/firmware/goodixfp.b04 \
     vendor/gree/g0335d/vendor/firmware/goodixfp.b05:system/etc/firmware/goodixfp.b05 \
     vendor/gree/g0335d/vendor/firmware/goodixfp.b06:system/etc/firmware/goodixfp.b06
+
+# === camera: HIDL provider service + module table ===
+# Without the provider service process CameraService enumerates zero cameras,
+# and without the module table (camera_config.xml + per-sensor tuning XML) the
+# HAL cannot probe imx362 / imx268 / s5k4e8. Both used to be deployed by hand
+# into /system, so a full OTA wiped them.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/bin/hw/android.hardware.camera.provider@2.4-service:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.camera.provider@2.4-service \
+    vendor/gree/g0335d/vendor/etc/init/android.hardware.camera.provider@2.4-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.camera.provider@2.4-service.rc
+
+CAMERA_CFG_XML := $(notdir $(wildcard vendor/gree/g0335d/vendor/etc/camera/*.xml))
+PRODUCT_COPY_FILES += $(foreach f,$(CAMERA_CFG_XML),vendor/gree/g0335d/vendor/etc/camera/$(f):system/etc/camera/$(f))
+
+# === wifi: module loader rc ===
+# wlan.ko is already copied by the proprietary block above, but without this rc
+# nothing insmods it and wlan.driver.status never turns ok.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/etc/init/wlan_g0335d.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wlan_g0335d.rc
