@@ -489,7 +489,6 @@ PRODUCT_PACKAGES += \
     fastdormancy \
     shutdownlistener \
     QtiTetherService \
-    dpmserviceapp \
     qcrilmsgtunnel \
     colorservice \
     ims \
