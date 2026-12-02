@@ -809,4 +809,5 @@ PRODUCT_COPY_FILES += $(foreach f,$(CAMERA_CFG_XML),vendor/gree/g0335d/vendor/et
 # wlan.ko is already copied by the proprietary block above, but without this rc
 # nothing insmods it and wlan.driver.status never turns ok.
 PRODUCT_COPY_FILES += \
-    vendor/gree/g0335d/vendor/etc/init/wlan_g0335d.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wlan_g0335d.rc
+    vendor/gree/g0335d/vendor/etc/init/wlan_g0335d.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wlan_g0335d.rc \
+    vendor/gree/g0335d/vendor/etc/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
