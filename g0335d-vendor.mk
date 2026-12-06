@@ -522,6 +522,18 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/lib64/libgrallocutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libgrallocutils.so \
     vendor/gree/g0335d/vendor/lib/libgrallocutils.so:$(TARGET_COPY_OUT_VENDOR)/lib/libgrallocutils.so
 
+# Camera HIDL wrappers taken from the 8.0 release of this device.
+# Two defects in the 8.1 builds of these modules block this HAL:
+#   - camera.device@1.0-impl: rejects a NULL mDeviceCallback and then returns a
+#     NULL camera_memory_t, so QCameraGrallocMemory::getPtr crashes;
+#   - provider@2.4-impl: passes a camera_memory_t whose handle is NULL into the
+#     data callback, crashing CameraDevice::sDataCb.
+# The 8.0 binaries are dropped in after the module install step, which is why
+# PRODUCT_COPY_FILES is used here instead of a package name.
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib/hw/android.hardware.camera.provider@2.4-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib/hw/android.hardware.camera.provider@2.4-impl.so \
+    vendor/gree/g0335d/vendor/lib/camera.device@1.0-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib/camera.device@1.0-impl.so
+
 PRODUCT_PACKAGES += \
     libprotobuf_stub_cne
 
