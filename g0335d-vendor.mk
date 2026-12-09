@@ -822,3 +822,25 @@ PRODUCT_COPY_FILES += $(foreach f,$(CAMERA_CFG_XML),vendor/gree/g0335d/vendor/et
 PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/etc/init/wlan_g0335d.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/wlan_g0335d.rc \
     vendor/gree/g0335d/vendor/etc/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
+
+# ---------------------------------------------------------------------------
+# Location / DR blobs. libulp2.so (already shipped) needs libDRPlugin.so and
+# libevent_observer.so at dlopen time; without them sensors.ssc.so fails to
+# load and the framework ends up with zero sensors. libDRPlugin.so in turn
+# needs libdrplugin_client.so and libgnsspps.so (the latter lives in system
+# on the 7.1 blob set, so it is kept there).
+# ---------------------------------------------------------------------------
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/proprietary/vendor/lib64/libDRPlugin.so:system/vendor/lib64/libDRPlugin.so \
+    vendor/gree/g0335d/proprietary/vendor/lib64/libdrplugin_client.so:system/vendor/lib64/libdrplugin_client.so \
+    vendor/gree/g0335d/proprietary/vendor/lib64/libevent_observer.so:system/vendor/lib64/libevent_observer.so \
+    vendor/gree/g0335d/proprietary/system/lib64/libgnsspps.so:system/lib64/libgnsspps.so
+
+# ---------------------------------------------------------------------------
+# G0335D: libizat_core.so (the 7.1 location blob) calls get_process_name(),
+# which Android 8.1 removed from libcutils. Without this shim the whole
+# dlopen chain of sensors.ssc.so aborts and the framework sees zero sensors.
+# Loaded via "env LD_PRELOAD" in android.hardware.sensors@1.0-service.rc.
+# ---------------------------------------------------------------------------
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/proprietary/vendor/lib64/libcutils_compat.so:system/vendor/lib64/libcutils_compat.so
