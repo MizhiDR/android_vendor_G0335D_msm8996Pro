@@ -756,8 +756,22 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.bluetooth@1.0-service-qti \
     vendor/gree/g0335d/vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.bluetooth@1.0-service-qti.rc \
     vendor/gree/g0335d/vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so \
+    vendor/gree/g0335d/vendor/etc/vintf/manifest/android.hardware.bluetooth@1.0-service-qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.bluetooth@1.0-service-qti.xml \
     vendor/gree/g0335d/vendor/lib64/vendor.qti.hardware.fm@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.fm@1.0_vendor.so \
     vendor/gree/g0335d/vendor/lib64/com.qualcomm.qti.ant@1.0_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/com.qualcomm.qti.ant@1.0_vendor.so
+
+# ---- Treble 阶段 B：此前只手工装在设备上、未固化进镜像的两个 blob ----------
+# 蓝牙 HIDL ABI shim：8.1 的 libbt 与 10 的 hwbinder 在 LogMessage 五参/六参
+# 上 ABI 不同，缺它会 com.android.bluetooth 直接 abort。
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib64/libbtbase_shim.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbtbase_shim.so
+
+# qcacld WLAN 模块：Android 10 的 WiFi HAL 用 finit_module 自行加载，
+# 路径固定为 /vendor/lib/modules/wlan.ko。此版本 df791a0b（6,428,384 B）
+# 是用 8.1 树的 qcacld 4.0.11.144 针对 3.18.124 内核重编出来的，
+# 与源码树原有那个 5,759,840 B 的版本不是同一份，勿混用。
+PRODUCT_COPY_FILES += \
+    vendor/gree/g0335d/vendor/lib/modules/wlan.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/wlan.ko
 
 # Stock 7.1.2 protobuf (2.6-era ABI) for the CNE blobs. Renamed so it does
 # not clash with Android 8.1's libprotobuf-cpp-*; libcne, libcneapiclient

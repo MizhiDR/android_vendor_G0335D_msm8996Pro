@@ -7,6 +7,8 @@
 # Filename prefix 00_ makes init parse this service before
 # android.hardware.biometrics.fingerprint@2.1-service.rc (class late_start).
 service gx_fpd /vendor/bin/gx_fpd
+    # Treble 阶段 B：指纹 8.1 方案停用，见 sepolicy/gx_fpd.te 说明
+    disabled
     class late_start
     user system
     group system input drmrpc
