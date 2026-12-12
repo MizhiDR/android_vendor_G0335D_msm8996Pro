@@ -1,0 +1,11 @@
+# GREE G0335D (3.18.71) WLAN bring-up
+# 20261212: 取消 on late-fs 的抢先 insmod。
+# LOS 17.1 的 wifi@1.0-service 声明了 capabilities SYS_MODULE，会自己
+# finit_module /vendor/lib/modules/wlan.ko；提前加载会让它拿到 EEXIST
+# 并判定 "Failed to load WiFi driver" -> "Wifi HAL start failed".
+# 已实测：wlan.driver.status=ok 也无法让它跳过，故只能由 HAL 独占加载。
+# fwpath 的属主/权限在模块加载完成后补。
+on property:sys.boot_completed=1
+    chown wifi root /sys/module/wlan/parameters/fwpath
+    chmod 0664 /sys/module/wlan/parameters/fwpath
+    setprop wlan.driver.status ok
