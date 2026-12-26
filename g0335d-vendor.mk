@@ -65,7 +65,6 @@ PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/proprietary/lib/modules/lcd.ko:system/lib/modules/lcd.ko \
     vendor/gree/g0335d/proprietary/lib/modules/mmc_block_test.ko:system/lib/modules/mmc_block_test.ko \
     vendor/gree/g0335d/proprietary/lib/modules/mmc_test.ko:system/lib/modules/mmc_test.ko \
-    vendor/gree/g0335d/proprietary/lib/modules/qca_cld/qca_cld_wlan.ko:system/lib/modules/qca_cld/qca_cld_wlan.ko \
     vendor/gree/g0335d/proprietary/lib/modules/rdbg.ko:system/lib/modules/rdbg.ko \
     vendor/gree/g0335d/proprietary/lib/modules/spidev.ko:system/lib/modules/spidev.ko \
     vendor/gree/g0335d/proprietary/lib/modules/test-iosched.ko:system/lib/modules/test-iosched.ko \
@@ -773,14 +772,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     vendor/gree/g0335d/vendor/lib64/libbtbase_shim.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libbtbase_shim.so
 
-# qcacld WLAN 模块：Android 10 的 WiFi HAL 用 finit_module 自行加载，
-# 路径固定为 /vendor/lib/modules/wlan.ko。
-# [stageJ] 现为 ea4cc3f9（6114832 B），gcc 4.9 工具链 + 当前 .config
-# （CPUSETS/BLK_CGROUP/BFQ 全开）重编。**内核 config 一变就必须同步重编
-# 这个模块**，否则 insmod 报 "disagrees about version of symbol module_layout"，
-# 而 wlan.driver.status 仍显示 ok，是假象。
-PRODUCT_COPY_FILES += \
-    vendor/gree/g0335d/vendor/lib/modules/wlan.ko:$(TARGET_COPY_OUT_VENDOR)/lib/modules/wlan.ko
+# 20261225: qcacld WLAN 驱动已内置进内核（CONFIG_QCA_CLD_WLAN=y），
+# 不再拷贝 /vendor/lib/modules/wlan.ko，由内核在开机时提供 /sys/module/wlan 与 fwpath 参数。
 
 # Stock 7.1.2 protobuf (2.6-era ABI) for the CNE blobs. Renamed so it does
 # not clash with Android 8.1's libprotobuf-cpp-*; libcne, libcneapiclient
