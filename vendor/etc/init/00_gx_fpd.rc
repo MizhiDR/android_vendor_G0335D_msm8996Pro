@@ -3,12 +3,10 @@
 # derived from fingerprint.default.so) uses libfp_client.so to connect to the
 # "goodix.fp" binder service. gx_fpd provides that service via libfpservice.so
 # and owns the lower HAL (gxfingerprint.default.so) + QSEE TA lifecycle.
-# It MUST be running before fps_hal calls openHal().
+# It MUST be running before fps_hal calls openHal() (20261226 启用).
 # Filename prefix 00_ makes init parse this service before
 # android.hardware.biometrics.fingerprint@2.1-service.rc (class late_start).
 service gx_fpd /vendor/bin/gx_fpd
-    # Treble 阶段 B：指纹 8.1 方案停用，见 sepolicy/gx_fpd.te 说明
-    disabled
     class late_start
     user system
     group system input drmrpc

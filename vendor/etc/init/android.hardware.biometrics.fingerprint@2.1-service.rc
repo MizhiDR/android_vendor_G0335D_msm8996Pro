@@ -1,6 +1,4 @@
 service fps_hal /vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service
-    # Treble 阶段 B：指纹 8.1 方案停用，见 sepolicy/gx_fpd.te 说明
-    disabled
     # "class hal" causes a race condition on some devices due to files created
     # in /data. As a workaround, postpone startup until later in boot once
     # /data is mounted.
